@@ -1,0 +1,213 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>C.M.S | Log In</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="{% static 'plugins/fontawesome-free/css/all.min.css' %}">
+    <!-- icheck bootstrap -->
+    <link rel="stylesheet" href="{% static 'plugins/icheck-bootstrap/icheck-bootstrap.min.css' %}">
+    <!-- AdminLTE Theme -->
+    <link rel="stylesheet" href="{% static 'dist/css/adminlte.min.css' %}">
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700" rel="stylesheet">
+    <!-- Google Recaptcha -->
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+
+    <style>
+        /* Background Gradient with Subtle Animation */
+        body {
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Source Sans Pro', sans-serif;
+            background: linear-gradient(-45deg, #6C63FF, #00C6FF, #6C63FF, #00C6FF);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% {background-position: 0% 50%;}
+            50% {background-position: 100% 50%;}
+            100% {background-position: 0% 50%;}
+        }
+
+        /* Glassmorphism Card */
+        .login-box {
+            width: 400px;
+        }
+
+        .card {
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .login-logo a {
+            font-size: 2rem;
+            color: #fff;
+            font-weight: 700;
+            text-align: center;
+            display: block;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .login-card-body {
+            padding: 2.5rem;
+        }
+
+        /* Input Fields */
+        .form-control {
+            border-radius: 10px;
+            border: none;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.25);
+            color: #fff;
+        }
+
+        .form-control::placeholder {
+            color: #f0f0f0;
+        }
+
+        .input-group-text {
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.25);
+            border: none;
+            color: #fff;
+        }
+
+        .input-group-text .fas {
+            font-size: 1rem;
+        }
+
+        /* Button */
+        .btn-success {
+            background: #6C63FF;
+            border-radius: 10px;
+            border: none;
+            padding: 10px 0;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-success:hover {
+            background: #574bff;
+            transform: scale(1.05);
+        }
+
+        /* Checkbox */
+        .icheck-primary input[type="checkbox"]:checked + label::before {
+            background-color: #6C63FF;
+            border-color: #6C63FF;
+        }
+
+        /* Alerts */
+        .alert {
+            border-radius: 10px;
+        }
+
+        /* Links */
+        a {
+            color: #fff;
+            font-weight: 500;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* Recaptcha */
+        .g-recaptcha {
+            transform: scale(0.88);
+            transform-origin: 0 0;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-box">
+        <div class="login-logo">
+            <a href="#"><b>College</b> Management System</a>
+        </div>
+
+        <div class="card">
+            <div class="card-body login-card-body">
+
+                {% if messages %}
+                <div class="col-12 mb-3">
+                    {% for message in messages %}
+                    {% if message.tags == 'error' %}
+                    <div class="alert alert-danger text-center">
+                        {{ message }}
+                    </div>
+                    {% endif %}
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                <form action="doLogin/" method="post">
+                    {% csrf_token %}
+                    <div class="input-group mb-3">
+                        <input required type="email" name="email" class="form-control" placeholder="Email">
+                        <div class="input-group-append">
+                            <div class="input-group-text">
+                                <span class="fas fa-envelope"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="input-group mb-3">
+                        <input required type="password" name="password" class="form-control" placeholder="Password">
+                        <div class="input-group-append">
+                            <div class="input-group-text">
+                                <span class="fas fa-lock"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="input-group mb-3">
+                        <div class="g-recaptcha" data-sitekey="6LfswtgZAAAAAJ7bhwqZZtDpBsc75ekH6FWA4Fnt"></div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-8">
+                            <div class="icheck-primary">
+                                <input type="checkbox" id="remember">
+                                <label for="remember">Remember Me</label>
+                            </div>
+                        </div>
+
+                        <div class="col-4">
+                            <button type="submit" class="btn btn-success btn-block">Log In</button>
+                        </div>
+                    </div>
+                </form>
+
+                <p class="mb-0 text-center">
+                    <a href="{% url 'password_reset' %}">Forgot Password?</a>
+                </p>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- jQuery -->
+    <script src="{% static 'plugins/jquery/jquery.min.js' %}"></script>
+    <!-- Bootstrap 4 -->
+    <script src="{% static 'plugins/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+    <!-- AdminLTE App -->
+    <script src="{% static 'dist/js/adminlte.min.js' %}"></script>
+</body>
+
+</html>
